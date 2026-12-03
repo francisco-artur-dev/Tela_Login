@@ -49,8 +49,8 @@ function validaCampos() {
     }
 
     // Tudo certo
-    sms.innerText = "Dados enviados com sucesso!";
-    sms.style.color = "green";
+    sms.innerText = "Protótipo: autenticação não implementada. Nenhum dado foi enviado.";
+    sms.style.color = "orange";
     sms.style.visibility = "visible"; // garantir que a mensagem apareça
 
     // Opcional: limpar campos após envio
@@ -59,7 +59,7 @@ function validaCampos() {
 
     // função para esconder mensagem depois de 2 segundos
     esconderMsg(sms, 2000);
-    return true; // permite o envio
+    return false; // nunca enviar credenciais num protótipo estático
 }
 
 function esconderMsg(elemento, delay = 2000) {
