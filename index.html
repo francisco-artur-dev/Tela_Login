@@ -11,15 +11,15 @@
 <body>
 
     <div class="container">
-        <form name="formulario" method="get" action="html/resp.html" onsubmit="return validaCampos();">
+        <form name="formulario" onsubmit="return validaCampos();">
             <h2>Login</h2>
 
             <label for="email">E-mail</label>
-            <input type="email" name="email" id="email" placeholder="Digite seu e-mail" required>
+            <input type="email" id="email" placeholder="Digite seu e-mail" required>
               <small id="valiEmail"></small>
 
             <label for="senha">Senha</label>
-            <input type="password" name="senha" id="senha" placeholder="Digite sua senha" required>
+            <input type="password" id="senha" placeholder="Digite sua senha" required>
                 <small id="validaSenha"></small>
 
             <input type="submit" value="Login"  class="but" >
