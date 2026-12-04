@@ -4,12 +4,24 @@ const sms = document.getElementById("sms");
 const validaSenha = document.getElementById("validaSenha");
 const valiEmail = document.getElementById("valiEmail");
 
+const temporizadoresMsg = new WeakMap();
+
+function limparMsg(elemento) {
+    const temporizador = temporizadoresMsg.get(elemento);
+    if (temporizador) clearTimeout(temporizador);
+    temporizadoresMsg.delete(elemento);
+    elemento.innerText = "";
+    elemento.style.visibility = "hidden";
+}
+
 function validaCampos() {
     // Reset estilos
     email.style.borderColor = "";
     senha.style.borderColor = "";
-    sms.innerText = "";
-    validaSenha.innerText = "";
+    limparMsg(sms);
+    limparMsg(validaSenha);
+    limparMsg(valiEmail);
+    valiEmail.style.borderColor = "";
 
     // Validação básica
     if (email.value.trim() === "" || senha.value.trim() === "") {
@@ -63,10 +75,16 @@ function validaCampos() {
 }
 
 function esconderMsg(elemento, delay = 2000) {
-    setTimeout(() => {
+    const temporizadorAnterior = temporizadoresMsg.get(elemento);
+    if (temporizadorAnterior) clearTimeout(temporizadorAnterior);
+
+    const temporizador = setTimeout(() => {
         elemento.style.visibility = "hidden";
         elemento.innerText = "";
+        temporizadoresMsg.delete(elemento);
     }, delay);
+
+    temporizadoresMsg.set(elemento, temporizador);
 }
 
 function emailValido(email) {
