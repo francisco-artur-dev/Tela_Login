@@ -9,7 +9,12 @@ function validaCampos() {
     email.style.borderColor = "";
     senha.style.borderColor = "";
     sms.innerText = "";
+    sms.style.visibility = "hidden";
     validaSenha.innerText = "";
+    validaSenha.style.visibility = "hidden";
+    valiEmail.innerText = "";
+    valiEmail.style.visibility = "hidden";
+    valiEmail.style.borderColor = "";
 
     // Validação básica
     if (email.value.trim() === "" || senha.value.trim() === "") {
